@@ -89,17 +89,3 @@ The notebook is a compact PySpark cheat sheet covering setup, exploration, SQL, 
 2. Run the setup cell, then the other cells from top to bottom, section by section.
 3. To run locally, install Java and run `pip install pyspark pandas numpy requests`. Skip the `apt` and `wget` commands and change the `/content/` paths. Use a Java version supported by your Spark release.
 
-### Known issues and next improvements
-
-The notebook does not yet run cleanly from start to finish. Some saved outputs may not match the current code.
-
-| Area | Issue | Suggested fix |
-|---|---|---|
-| Setup | Downloads Spark 3.2.1 and also installs PySpark with `pip` | Keep only a pinned `pip install` |
-| Test DataFrame | 3 values per row but 6 column names | Make the counts match |
-| Pandas conversion | Indentation error | Align the second `for` loop |
-| Group min and max | `ORDER BY` inside the window gives a running maximum | Remove `ORDER BY` for min and max |
-| Monthly active users | Partitioning by `login_date` counts only that day's rows | Count distinct users over a 30-day range or per month |
-| Value replacement | Column `_3` does not exist (it is named `num`) | Use `num` |
-| Rename columns | `path` points to a CSV URL, `cols_2016` is undefined, `test.show()` is invalid | Load a real Parquet file and use `df.show()` |
-| JDBC | Imports `jaydebeapi` but calls `jdbc.connect`; URL is incomplete | Call `jaydebeapi.connect` with a full URL; keep passwords out of code |
